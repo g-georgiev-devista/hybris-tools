@@ -23,7 +23,7 @@ Powered by the hybris-index-service — a bundled indexer that auto-starts when 
 ## Installing from VSIX
 
 ```bash
-code --install-extension hybris-vscode-0.1.0.vsix
+code --install-extension hybris-vscode-*.vsix
 ```
 
 Or in VS Code: Extensions panel > `...` menu > **Install from VSIX** > select the file.
@@ -46,7 +46,7 @@ node esbuild.js
 npm run package
 ```
 
-This produces `hybris-vscode-0.1.0.vsix` (~30 MB, including the bundled index service JAR).
+This produces a `.vsix` file (~30 MB, including the bundled index service JAR).
 
 ### Development Mode
 
@@ -62,7 +62,7 @@ Then open the `hybris-vscode` folder in VS Code and press **F5** to launch the E
 In dev mode, copy the JAR manually before launching:
 
 ```bash
-mkdir -p server && cp ../hybris-index-service/build/libs/hybris-index-service-0.1.0.jar server/hybris-index.jar
+mkdir -p server && cp ../hybris-index-service/build/libs/hybris-index-service.jar server/hybris-index.jar
 ```
 
 ### Watch Mode

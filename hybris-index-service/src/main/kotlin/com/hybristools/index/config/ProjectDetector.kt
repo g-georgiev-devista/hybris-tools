@@ -31,13 +31,15 @@ object ProjectDetector {
         }
 
         // 3. Walk parent dirs for bin/platform/
+        //    Also check common subdirectory layouts (e.g. hybris/bin/platform)
         val cwd = Paths.get("").toAbsolutePath()
         var dir: Path? = cwd
         while (dir != null) {
-            val platformDir = dir.resolve("bin/platform")
-            if (Files.isDirectory(platformDir) && Files.isRegularFile(platformDir.resolve("build.number"))) {
-                return HybrisProject.from(platformDir).also {
-                    logger.info { "Detected Hybris project by walking parents: ${it.rootDir}" }
+            for (candidate in listOf(dir.resolve("bin/platform"), dir.resolve("hybris/bin/platform"))) {
+                if (Files.isDirectory(candidate) && Files.isRegularFile(candidate.resolve("build.number"))) {
+                    return HybrisProject.from(candidate).also {
+                        logger.info { "Detected Hybris project by walking parents: ${it.rootDir}" }
+                    }
                 }
             }
             dir = dir.parent

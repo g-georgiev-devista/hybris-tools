@@ -25,7 +25,7 @@ You need to start it. The index service JAR and project are auto-detected. Follo
 
 **Step 1: Check if the fat JAR exists**
 ```bash
-ls ${CLAUDE_PLUGIN_ROOT}/../hybris-index-service/build/libs/hybris-index-service-0.1.0.jar
+ls ${CLAUDE_PLUGIN_ROOT}/../hybris-index-service/build/libs/hybris-index-service.jar
 ```
 
 If the JAR does NOT exist, build it first:
@@ -42,14 +42,14 @@ find . -path "*/.hybris-index/index.db" -maxdepth 5 2>/dev/null
 
 If the index DB does NOT exist, build the index (this takes ~2-5 seconds):
 ```bash
-java -jar ${CLAUDE_PLUGIN_ROOT}/../hybris-index-service/build/libs/hybris-index-service-0.1.0.jar build
+java -jar ${CLAUDE_PLUGIN_ROOT}/../hybris-index-service/build/libs/hybris-index-service.jar build
 ```
 
 The `build` command auto-detects the Hybris project from the current working directory (looks for `bin/platform/` and `config/localextensions.xml`).
 
 **Step 3: Start the server in the background**
 ```bash
-java -jar ${CLAUDE_PLUGIN_ROOT}/../hybris-index-service/build/libs/hybris-index-service-0.1.0.jar serve &
+java -jar ${CLAUDE_PLUGIN_ROOT}/../hybris-index-service/build/libs/hybris-index-service.jar serve &
 ```
 
 Wait a moment, then verify:

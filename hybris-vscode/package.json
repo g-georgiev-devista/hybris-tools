@@ -2,8 +2,8 @@
   "name": "hybris-vscode",
   "displayName": "SAP Hybris Tools",
   "description": "SAP Commerce Cloud (Hybris) development tools for VS Code",
-  "version": "0.1.0",
-  "publisher": "hybris-tools",
+  "version": "0.2.0",
+  "publisher": "Devista",
   "license": "MIT",
   "engines": {
     "vscode": "^1.85.0"
@@ -12,9 +12,7 @@
     "Other"
   ],
   "activationEvents": [
-    "workspaceContains:**/bin/platform/build.xml",
-    "onLanguage:xml",
-    "onLanguage:impex"
+    "onStartupFinished"
   ],
   "main": "./dist/extension.js",
   "contributes": {
@@ -121,7 +119,7 @@
     "build": "node esbuild.js",
     "watch": "node esbuild.js --watch",
     "lint": "tsc --noEmit",
-    "prepackage": "mkdir -p server && cp ../hybris-index-service/build/libs/hybris-index-service-0.1.0.jar server/hybris-index.jar",
+    "prepackage": "mkdir -p server && cp ../hybris-index-service/build/libs/hybris-index-service.jar server/hybris-index.jar",
     "package": "npx @vscode/vsce package --allow-missing-repository"
   },
   "devDependencies": {

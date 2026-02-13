@@ -26,7 +26,7 @@ A Kotlin/JVM indexing service that parses SAP Commerce Cloud (Hybris) projects a
 This compiles, runs all 156 tests, and produces a fat JAR via the Shadow plugin:
 
 ```
-build/libs/hybris-index-service-0.1.0.jar
+build/libs/hybris-index-service.jar
 ```
 
 To build only the fat JAR without running tests:
@@ -41,25 +41,25 @@ To build only the fat JAR without running tests:
 
 ```bash
 # Build the index (auto-detects project from CWD, takes ~2-5 seconds)
-java -jar build/libs/hybris-index-service-0.1.0.jar build
+java -jar build/libs/hybris-index-service.jar build
 
 # Build with explicit project path
-java -jar build/libs/hybris-index-service-0.1.0.jar build --project /path/to/hybris
+java -jar build/libs/hybris-index-service.jar build --project /path/to/hybris
 
 # Start the REST API server
-java -jar build/libs/hybris-index-service-0.1.0.jar serve
+java -jar build/libs/hybris-index-service.jar serve
 
 # Start with file watching (auto-reindex on changes)
-java -jar build/libs/hybris-index-service-0.1.0.jar serve --watch
+java -jar build/libs/hybris-index-service.jar serve --watch
 
 # Start on a custom port
-java -jar build/libs/hybris-index-service-0.1.0.jar serve --port 9090
+java -jar build/libs/hybris-index-service.jar serve --port 9090
 
 # Query from the command line
-java -jar build/libs/hybris-index-service-0.1.0.jar query "Product"
+java -jar build/libs/hybris-index-service.jar query "Product"
 
 # Check index status
-java -jar build/libs/hybris-index-service-0.1.0.jar status
+java -jar build/libs/hybris-index-service.jar status
 ```
 
 ### REST API

@@ -151,11 +151,7 @@ export class ServiceManager implements vscode.Disposable {
     }
 
     this.process.stdout?.on('data', (data: Buffer) => {
-      const text = data.toString();
-      this.outputChannel.append(text);
-      if (text.includes('ERROR:')) {
-        this.setState('error');
-      }
+      this.outputChannel.append(data.toString());
     });
 
     this.process.stderr?.on('data', (data: Buffer) => {

@@ -34,8 +34,10 @@ class ServeCommand : Runnable {
         }
 
         if (!Files.exists(project.indexDbPath)) {
-            println("ERROR: Index not built yet. Run 'hybris-index build' first.")
-            return
+            println("Index not built yet, building automatically...")
+            val orchestrator = IndexOrchestrator(project)
+            val result = orchestrator.build()
+            println("Index build complete in ${result.durationMs}ms: ${result.extensionCount} extensions, ${result.itemTypeCount} item types, ${result.springBeanCount} beans, ${result.sourceFileCount} source files")
         }
 
         val db = Database.open(project.indexDbPath)

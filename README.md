@@ -61,7 +61,7 @@ The VSIX is self-contained — install it and open a Hybris project. The extensi
 
 ```bash
 # From the repo root:
-code --install-extension hybris-vscode/hybris-vscode-0.1.0.vsix
+code --install-extension hybris-vscode/hybris-vscode-*.vsix
 ```
 
 Or in VS Code: Extensions panel > `...` menu > **Install from VSIX**.
