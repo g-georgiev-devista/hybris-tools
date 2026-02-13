@@ -17,8 +17,8 @@ export function registerSearchAnywhere(
   const disposable = vscode.commands.registerCommand('hybris.searchAnywhere', async () => {
     const quickPick = vscode.window.createQuickPick<SearchQuickPickItem>();
     quickPick.placeholder = 'Search types, beans, enums, bean definitions, and file content...';
-    quickPick.matchOnDescription = true;
-    quickPick.matchOnDetail = true;
+    quickPick.matchOnDescription = false;
+    quickPick.matchOnDetail = false;
 
     // Regex toggle button
     const regexOnIcon: vscode.QuickInputButton = {
@@ -32,7 +32,7 @@ export function registerSearchAnywhere(
     let regexEnabled = false;
     quickPick.buttons = [regexOffIcon];
 
-    quickPick.onDidTriggerButton((button) => {
+    quickPick.onDidTriggerButton(() => {
       regexEnabled = !regexEnabled;
       quickPick.buttons = [regexEnabled ? regexOnIcon : regexOffIcon];
       // Re-trigger search with current query
@@ -43,6 +43,7 @@ export function registerSearchAnywhere(
 
     // Debounced search
     let debounceTimer: ReturnType<typeof setTimeout> | undefined;
+    let ignoreValueChange = false;
 
     async function performSearch(query: string): Promise<void> {
       quickPick.busy = true;
@@ -86,6 +87,7 @@ export function registerSearchAnywhere(
               label: `$(${icon}) ${r.name}`,
               description: r.extension_name,
               detail: formatDetail(r),
+              alwaysShow: true,
               _searchResult: r,
             });
           }
@@ -100,15 +102,23 @@ export function registerSearchAnywhere(
             items.push({
               label: `$(file-code) ${r.relative_path}`,
               description: r.extension_name,
-              detail: firstMatch
+              detail: firstMatch?.line_content
                 ? `Line ${firstMatch.line_number}: ${firstMatch.line_content.trim()}`
                 : undefined,
+              alwaysShow: true,
               _fileResult: r,
             });
           }
         }
 
+        // Clear the QuickPick value before setting items so VS Code's
+        // built-in filter doesn't hide results, then restore it.
+        ignoreValueChange = true;
+        const savedValue = quickPick.value;
+        quickPick.value = '';
         quickPick.items = items;
+        quickPick.value = savedValue;
+        ignoreValueChange = false;
       } catch (err) {
         vscode.window.showErrorMessage(
           `Hybris search failed: ${err instanceof Error ? err.message : String(err)}`,
@@ -119,6 +129,7 @@ export function registerSearchAnywhere(
     }
 
     quickPick.onDidChangeValue((value) => {
+      if (ignoreValueChange) return;
       if (debounceTimer) clearTimeout(debounceTimer);
       const query = value.trim();
       if (query.length < 2) {

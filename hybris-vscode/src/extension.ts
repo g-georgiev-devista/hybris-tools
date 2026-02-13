@@ -14,8 +14,6 @@ let serviceManager: ServiceManager;
 export async function activate(context: vscode.ExtensionContext): Promise<void> {
   serviceManager = new ServiceManager(context.extensionPath);
 
-  await serviceManager.ensureRunning();
-
   const port = serviceManager.getPort();
   client = new HybrisIndexClient(`http://localhost:${port}`);
 
@@ -29,6 +27,10 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
     registerStatusBar(context, client, serviceManager),
     { dispose: () => client.dispose() },
   );
+
+  // Start the service in the background — features are already registered
+  // and will work as soon as the server becomes reachable.
+  serviceManager.ensureRunning();
 }
 
 export function deactivate(): void {

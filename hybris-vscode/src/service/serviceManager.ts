@@ -32,7 +32,18 @@ export class ServiceManager implements vscode.Disposable {
   }
 
   private getConfigJavaPath(): string {
-    return this.getConfig().get<string>('javaPath', 'java');
+    const configured = this.getConfig().get<string>('javaPath', 'java');
+    if (configured !== 'java') return configured;
+
+    // VS Code's extension host often doesn't inherit shell PATH,
+    // so "java" may not resolve. Try JAVA_HOME first.
+    const javaHome = process.env['JAVA_HOME'];
+    if (javaHome) {
+      const candidate = path.join(javaHome, 'bin', 'java');
+      if (fs.existsSync(candidate)) return candidate;
+    }
+
+    return 'java';
   }
 
   private getConfigProjectPath(): string | undefined {
@@ -172,7 +183,7 @@ export class ServiceManager implements vscode.Disposable {
       }
     });
 
-    const ready = await this.waitForReady(30_000, 500);
+    const ready = await this.waitForReady(120_000, 500);
     if (ready) {
       this.setState('running');
       this.outputChannel.appendLine('[ServiceManager] Service is ready.');
@@ -180,7 +191,7 @@ export class ServiceManager implements vscode.Disposable {
       this.setState('error');
       this.outputChannel.appendLine('[ServiceManager] Service did not become ready within timeout.');
       vscode.window.showWarningMessage(
-        'Hybris Index Service did not start within 30 seconds. Check the output channel.'
+        'Hybris Index Service did not start within 120 seconds. Check the output channel.'
       );
     }
 

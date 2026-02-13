@@ -1,5 +1,6 @@
 package com.hybristools.index.api
 
+import com.fasterxml.jackson.databind.PropertyNamingStrategies
 import com.fasterxml.jackson.databind.SerializationFeature
 import com.hybristools.index.api.routes.*
 import com.hybristools.index.db.Database
@@ -18,6 +19,7 @@ object Server {
             install(ContentNegotiation) {
                 jackson {
                     enable(SerializationFeature.INDENT_OUTPUT)
+                    propertyNamingStrategy = PropertyNamingStrategies.SNAKE_CASE
                 }
             }
             install(CORS) {

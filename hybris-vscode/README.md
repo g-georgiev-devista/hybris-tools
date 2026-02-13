@@ -2,7 +2,7 @@
 
 A VS Code extension for SAP Commerce Cloud (Hybris) development. Provides fast Search Anywhere, File Search, Go-to-Definition, Hover info, an Extension Tree sidebar, ImpEx syntax highlighting, and automatic index management.
 
-Powered by the [hybris-index-service](../hybris-index-service/) — a bundled indexer that auto-starts when VS Code opens a Hybris project.
+Powered by the hybris-index-service — a bundled indexer that auto-starts when VS Code opens a Hybris project.
 
 ## Features
 
@@ -119,4 +119,4 @@ Zero runtime dependencies — uses only Node.js built-in `http` module.
 
 ## Publishing
 
-See [PUBLISHING.md](PUBLISHING.md) for VS Code Marketplace publishing instructions.
+See PUBLISHING.md for VS Code Marketplace publishing instructions.

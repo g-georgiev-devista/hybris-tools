@@ -13,12 +13,14 @@ export function registerFileSearch(
   const disposable = vscode.commands.registerCommand('hybris.fileSearch', async () => {
     const quickPick = vscode.window.createQuickPick<FileQuickPickItem>();
     quickPick.placeholder = 'Search Hybris files by name...';
-    quickPick.matchOnDescription = true;
-    quickPick.matchOnDetail = true;
+    quickPick.matchOnDescription = false;
+    quickPick.matchOnDetail = false;
 
     let debounceTimer: ReturnType<typeof setTimeout> | undefined;
+    let ignoreValueChange = false;
 
     quickPick.onDidChangeValue((value) => {
+      if (ignoreValueChange) return;
       if (debounceTimer) clearTimeout(debounceTimer);
       const query = value.trim();
       if (query.length < 2) {
@@ -32,15 +34,23 @@ export function registerFileSearch(
       quickPick.busy = true;
       try {
         const response = await client.searchFiles(query);
-        quickPick.items = response.results.map((file): FileQuickPickItem => {
+        const items = response.results.map((file): FileQuickPickItem => {
           const filename = file.relative_path.split('/').pop() || file.relative_path;
           return {
             label: `$(file) ${filename}`,
             description: file.relative_path,
             detail: `${file.extension_name} \u00b7 ${file.file_type} \u00b7 ${file.line_count} lines`,
+            alwaysShow: true,
             _fileInfo: file,
           };
         });
+
+        ignoreValueChange = true;
+        const savedValue = quickPick.value;
+        quickPick.value = '';
+        quickPick.items = items;
+        quickPick.value = savedValue;
+        ignoreValueChange = false;
       } catch (err) {
         vscode.window.showErrorMessage(
           `Hybris file search failed: ${err instanceof Error ? err.message : String(err)}`,
