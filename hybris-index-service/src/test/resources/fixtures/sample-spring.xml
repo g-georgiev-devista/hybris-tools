@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans>
+    <bean id="abstractService" class="com.hybris.AbstractService" abstract="true">
+        <property name="sessionService" ref="sessionService"/>
+    </bean>
+    <bean id="cartService" class="com.hybris.DefaultCartService" scope="singleton" parent="abstractService" lazy-init="false">
+        <property name="modelService" ref="modelService"/>
+        <property name="timeout" value="30"/>
+    </bean>
+    <bean id="orderFactory" class="com.hybris.OrderFactory" factory-method="getInstance" init-method="init" destroy-method="cleanup"/>
+    <alias name="defaultCartService" alias="cartService"/>
+    <alias name="defaultOrderService" alias="orderService"/>
+</beans>

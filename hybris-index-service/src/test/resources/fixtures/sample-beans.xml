@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans>
+    <bean class="com.hybris.data.ProductData" extends="de.hybris.platform.commercefacades.product.data.ProductData" template="resources/template.vm">
+        <description>Product DTO</description>
+        <property name="code" type="java.lang.String">
+            <description>product code</description>
+        </property>
+        <property name="name" type="java.lang.String" equals="true"/>
+        <property name="price" type="java.math.BigDecimal"/>
+    </bean>
+    <event class="com.hybris.event.OrderPlacedEvent">
+        <property name="orderId" type="java.lang.String"/>
+        <property name="userId" type="java.lang.String"/>
+    </event>
+    <enum class="com.hybris.enums.MyStatus" deprecated.since="2020">
+        <description>My custom status</description>
+        <value>ACTIVE</value>
+        <value>INACTIVE</value>
+        <value>PENDING</value>
+    </enum>
+</beans>

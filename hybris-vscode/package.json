@@ -1,0 +1,133 @@
+{
+  "name": "hybris-vscode",
+  "displayName": "SAP Hybris Tools",
+  "description": "SAP Commerce Cloud (Hybris) development tools for VS Code",
+  "version": "0.1.0",
+  "publisher": "hybris-tools",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "workspaceContains:**/bin/platform/build.xml",
+    "onLanguage:xml",
+    "onLanguage:impex"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Hybris Index Service",
+      "properties": {
+        "hybris.indexService.autoStart": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically start the Hybris index service when the extension activates."
+        },
+        "hybris.indexService.port": {
+          "type": "number",
+          "default": 8088,
+          "description": "Port number for the Hybris index service REST API."
+        },
+        "hybris.indexService.javaPath": {
+          "type": "string",
+          "default": "java",
+          "description": "Path to the Java executable. Use this if java is not on your PATH."
+        },
+        "hybris.indexService.projectPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the Hybris project root. If empty, auto-detection is used."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "hybris.searchAnywhere",
+        "title": "Hybris: Search Anywhere"
+      },
+      {
+        "command": "hybris.fileSearch",
+        "title": "Hybris: File Search"
+      },
+      {
+        "command": "hybris.refreshExtensions",
+        "title": "Hybris: Refresh Extensions",
+        "icon": "$(refresh)"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "hybris.searchAnywhere",
+        "key": "ctrl+shift+h",
+        "mac": "cmd+shift+h"
+      },
+      {
+        "command": "hybris.fileSearch",
+        "key": "ctrl+shift+j",
+        "mac": "cmd+shift+j"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "hybris",
+          "title": "Hybris",
+          "icon": "resources/hybris.svg"
+        }
+      ]
+    },
+    "views": {
+      "hybris": [
+        {
+          "id": "hybris-extensions",
+          "name": "Extensions"
+        }
+      ]
+    },
+    "languages": [
+      {
+        "id": "impex",
+        "aliases": [
+          "ImpEx",
+          "impex"
+        ],
+        "extensions": [
+          ".impex"
+        ],
+        "configuration": "./language-configuration/impex-language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "impex",
+        "scopeName": "source.impex",
+        "path": "./syntaxes/impex.tmLanguage.json"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "hybris.refreshExtensions",
+          "when": "view == hybris-extensions",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "lint": "tsc --noEmit",
+    "prepackage": "mkdir -p server && cp ../hybris-index-service/build/libs/hybris-index-service-0.1.0.jar server/hybris-index.jar",
+    "package": "npx @vscode/vsce package --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.20.0",
+    "typescript": "^5.3.0"
+  }
+}

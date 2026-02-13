@@ -1,0 +1,18 @@
+{
+  "name": "hybris-dev",
+  "description": "SAP Hybris/Commerce Cloud development toolkit for Claude Code - includes HAC automation, Java class investigation, and Hybris enterprise patterns reference",
+  "version": "1.0.0",
+  "author": {
+    "name": "Acushnet Development Team"
+  },
+  "repository": "",
+  "license": "MIT",
+  "keywords": [
+    "hybris",
+    "sap",
+    "commerce-cloud",
+    "java",
+    "impex",
+    "hac"
+  ]
+}

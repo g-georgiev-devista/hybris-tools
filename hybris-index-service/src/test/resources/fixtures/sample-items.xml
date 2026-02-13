@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<items>
+    <atomictypes>
+        <atomictype class="java.lang.String" extends="java.lang.Object" autocreate="true" generate="false"/>
+        <atomictype class="java.lang.Integer" extends="java.lang.Number" autocreate="true" generate="false"/>
+    </atomictypes>
+    <collectiontypes>
+        <collectiontype code="AddressCollection" elementtype="Address" autocreate="true" type="collection"/>
+        <collectiontype code="ProductList" elementtype="Product" autocreate="true" type="list"/>
+    </collectiontypes>
+    <maptypes>
+        <maptype code="localized:java.lang.String" argumenttype="Language" returntype="java.lang.String" autocreate="true"/>
+        <maptype code="String2StringMap" argumenttype="java.lang.String" returntype="java.lang.String"/>
+    </maptypes>
+    <enumtypes>
+        <enumtype code="OrderStatus" dynamic="true" autocreate="true" generate="true">
+            <description>Status of an order</description>
+            <value code="CREATED"/>
+            <value code="COMPLETED"/>
+            <value code="CANCELLED"/>
+        </enumtype>
+        <enumtype code="ApprovalStatus" dynamic="false" autocreate="true">
+            <value code="APPROVED"/>
+            <value code="REJECTED"/>
+        </enumtype>
+    </enumtypes>
+    <relations>
+        <relation code="Product2Category" localized="false" autocreate="true">
+            <description>Product to Category relation</description>
+            <deployment table="cat2prodrel" typecode="142"/>
+            <sourceElement type="Category" cardinality="many" qualifier="supercategories" ordered="false"/>
+            <targetElement type="Product" cardinality="many" qualifier="products" ordered="false"/>
+        </relation>
+        <relation code="Principal2Group" localized="false" autocreate="true">
+            <sourceElement type="PrincipalGroup" cardinality="many" qualifier="groups" navigable="true"/>
+            <targetElement type="Principal" cardinality="many" qualifier="members" navigable="false"/>
+        </relation>
+    </relations>
+    <itemtypes>
+        <itemtype code="Product" extends="GenericItem" autocreate="true" generate="true"
+                  jaloclass="de.hybris.platform.jalo.product.Product" abstract="false">
+            <description>A product in the catalog</description>
+            <deployment table="products" typecode="1"/>
+            <attributes>
+                <attribute qualifier="code" type="java.lang.String">
+                    <description>unique product code</description>
+                    <modifiers read="true" write="true" search="true" optional="false" unique="true" initial="false" removable="true" partOf="false"/>
+                    <persistence type="property" qualifier="p_code"/>
+                    <defaultvalue>"default"</defaultvalue>
+                </attribute>
+                <attribute qualifier="name" type="localized:java.lang.String">
+                    <description>product name</description>
+                    <modifiers read="true" write="true" search="true" optional="true"/>
+                    <persistence type="property"/>
+                </attribute>
+                <attribute qualifier="ean" type="java.lang.String">
+                    <modifiers read="true" write="true" optional="true"/>
+                    <persistence type="property" qualifier="p_ean"/>
+                </attribute>
+            </attributes>
+        </itemtype>
+        <itemtype code="Category" extends="GenericItem" autocreate="true" generate="true" abstract="false">
+            <deployment table="categories" typecode="2"/>
+            <attributes>
+                <attribute qualifier="code" type="java.lang.String">
+                    <modifiers read="true" write="true" search="true" optional="false" unique="true"/>
+                    <persistence type="property"/>
+                </attribute>
+            </attributes>
+        </itemtype>
+    </itemtypes>
+</items>

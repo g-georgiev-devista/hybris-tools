@@ -1,0 +1,108 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "ImpEx",
+  "scopeName": "source.impex",
+  "patterns": [
+    { "include": "#comment" },
+    { "include": "#scripting" },
+    { "include": "#macroDefinition" },
+    { "include": "#headerLine" },
+    { "include": "#dataLine" }
+  ],
+  "repository": {
+    "comment": {
+      "match": "^#(?!%).*$",
+      "name": "comment.line.number-sign.impex"
+    },
+    "scripting": {
+      "match": "^\"#%\\s.*?\"$|^\"#%.*?\"$",
+      "name": "meta.scripting.impex"
+    },
+    "macroDefinition": {
+      "match": "^(\\$[a-zA-Z_][a-zA-Z0-9_]*)\\s*(=)\\s*(.*)",
+      "captures": {
+        "1": { "name": "variable.other.macro.definition.impex" },
+        "2": { "name": "keyword.operator.assignment.impex" },
+        "3": { "patterns": [
+          { "include": "#macroReference" },
+          { "include": "#stringDouble" },
+          { "include": "#stringSingle" },
+          { "include": "#modifier" }
+        ]}
+      }
+    },
+    "macroReference": {
+      "match": "\\$[a-zA-Z_][a-zA-Z0-9_]*",
+      "name": "variable.other.macro.impex"
+    },
+    "stringDouble": {
+      "begin": "\"",
+      "end": "\"",
+      "name": "string.quoted.double.impex",
+      "patterns": [
+        { "include": "#macroReference" }
+      ]
+    },
+    "stringSingle": {
+      "begin": "'",
+      "end": "'",
+      "name": "string.quoted.single.impex",
+      "patterns": [
+        { "include": "#macroReference" }
+      ]
+    },
+    "modifier": {
+      "begin": "\\[",
+      "end": "\\]",
+      "name": "storage.modifier.impex",
+      "patterns": [
+        { "include": "#modifier" },
+        { "include": "#macroReference" },
+        { "include": "#stringDouble" },
+        { "include": "#stringSingle" }
+      ]
+    },
+    "semicolon": {
+      "match": ";",
+      "name": "punctuation.separator.impex"
+    },
+    "headerLine": {
+      "begin": "^(INSERT_UPDATE|INSERT|UPDATE|REMOVE)\\s+([a-zA-Z_][a-zA-Z0-9_]*)",
+      "end": "$",
+      "name": "meta.header.impex",
+      "beginCaptures": {
+        "1": { "name": "keyword.control.impex" },
+        "2": { "name": "entity.name.type.impex" }
+      },
+      "patterns": [
+        { "include": "#headerContent" }
+      ]
+    },
+    "headerContent": {
+      "patterns": [
+        { "include": "#modifier" },
+        { "include": "#semicolon" },
+        { "include": "#macroReference" },
+        { "include": "#stringDouble" },
+        { "include": "#stringSingle" },
+        { "include": "#attributeQualifier" }
+      ]
+    },
+    "attributeQualifier": {
+      "match": "(?<=;)\\s*([a-zA-Z_][a-zA-Z0-9_]*)(?=\\s*[\\[;(]|\\s*$)",
+      "captures": {
+        "1": { "name": "variable.other.attribute.impex" }
+      }
+    },
+    "dataLine": {
+      "begin": "^\\s*;",
+      "end": "$",
+      "patterns": [
+        { "include": "#semicolon" },
+        { "include": "#macroReference" },
+        { "include": "#stringDouble" },
+        { "include": "#stringSingle" }
+      ]
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest"]
+    },
+    "javaDecompiler": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@idachev/mcp-javadc"],
+      "env": {
+        "CLASSPATH": "${PROJECT_ROOT}/bin/platform/bootstrap/bin:${PROJECT_ROOT}/bin/platform/ext/core/bin:${PROJECT_ROOT}/bin/platform/ext/commons/bin:${PROJECT_ROOT}/bin/platform/ext/catalog/bin:${PROJECT_ROOT}/bin/platform/ext/processing/bin:${PROJECT_ROOT}/bin/platform/ext/workflow/bin:${PROJECT_ROOT}/bin/platform/ext/impex/bin:${PROJECT_ROOT}/bin/platform/ext/validation/bin"
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+
+# hybris-index-service
+hybris-index-service/.gradle/
+hybris-index-service/build/
+
+# hybris-vscode
+hybris-vscode/node_modules/
+hybris-vscode/dist/
+hybris-vscode/server/
+hybris-vscode/*.vsix

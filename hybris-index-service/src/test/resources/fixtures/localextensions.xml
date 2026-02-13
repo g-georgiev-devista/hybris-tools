@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<hybrisconfig>
+    <extensions>
+        <extension name="core"/>
+        <extension name="catalog"/>
+        <extension name="commerceservices"/>
+        <extension dir="${HYBRIS_BIN_DIR}/custom/myextension"/>
+    </extensions>
+</hybrisconfig>

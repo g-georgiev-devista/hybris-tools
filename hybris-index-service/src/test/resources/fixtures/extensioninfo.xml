@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extensioninfo>
+    <extension name="myextension" version="2.0" classprefix="Myext">
+        <requires-extension name="core"/>
+        <requires-extension name="catalog"/>
+        <requires-extension name="commerceservices"/>
+        <coremodule/>
+        <webmodule/>
+    </extension>
+</extensioninfo>
